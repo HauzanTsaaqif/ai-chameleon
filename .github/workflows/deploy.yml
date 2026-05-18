@@ -90,14 +90,14 @@ jobs:
             # PM2 process name
             APP_NAME="AI-CHAMELEON"
 
-            # Restart / Start PM2
+            # Restart / Start PM2 with a fixed working directory
             if pm2 list | grep -q "$APP_NAME"; then
-              echo "PM2 process '$APP_NAME' exists. Restarting it."
-              pm2 restart "$APP_NAME" --update-env
+              echo "PM2 process '$APP_NAME' exists. Recreating it to set cwd."
+              pm2 delete "$APP_NAME" || true
             else
               echo "PM2 process '$APP_NAME' does not exist. Starting it."
-              pm2 start "npm run start" --name "$APP_NAME"
             fi
+            pm2 start "npm run start" --name "$APP_NAME" --cwd "$APP_PATH"
 
             # Install pm2-logrotate kalau belum ada
             if pm2 list | grep -q "pm2-logrotate"; then
