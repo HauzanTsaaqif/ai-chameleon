@@ -40,15 +40,16 @@ jobs:
       - name: Deploy to VPS
         env:
           SSH_HOST: ${{ secrets[format('SSH_HOST_{0}', env.APP_ENV)] }}
+          SSH_PORT: ${{ secrets[format('SSH_PORT_{0}', env.APP_ENV)] }}
           SSH_USER: ${{ secrets[format('SSH_USER_{0}', env.APP_ENV)] }}
           SSH_PASSWORD: ${{ secrets[format('SSH_PASSWORD_{0}', env.APP_ENV)] }}
           USE_SSH_KEY: ${{ vars[format('USE_SSH_KEY_{0}', env.APP_ENV)] }}
         run: |
           # Determine SSH connection method
           if [[ "$USE_SSH_KEY" == "true" ]]; then
-            SSH_CMD=$(echo "ssh -i deploy_key.pem -o StrictHostKeyChecking=no $SSH_USER@$SSH_HOST" | envsubst)
+            SSH_CMD=$(echo "ssh -i deploy_key.pem -p $SSH_PORT -o StrictHostKeyChecking=no $SSH_USER@$SSH_HOST" | envsubst)
           else
-            SSH_CMD=$(echo "sshpass -p \"$SSH_PASSWORD\" ssh -o StrictHostKeyChecking=no $SSH_USER@$SSH_HOST" | envsubst)
+            SSH_CMD=$(echo "sshpass -p \"$SSH_PASSWORD\" ssh -p $SSH_PORT -o StrictHostKeyChecking=no $SSH_USER@$SSH_HOST" | envsubst)
           fi
 
           eval "$SSH_CMD" << 'EOF'
@@ -123,15 +124,16 @@ jobs:
         if: vars[format('USE_BACKUP_SERVER_{0}', env.APP_ENV)] == 'true'
         env:
           SSH_HOST: ${{ secrets[format('SSH_HOST_BACKUP_{0}', env.APP_ENV)] }}
+          SSH_PORT: ${{ secrets[format('SSH_PORT_BACKUP_{0}', env.APP_ENV)] }}
           SSH_USER: ${{ secrets[format('SSH_USER_BACKUP_{0}', env.APP_ENV)] }}
           SSH_PASSWORD: ${{ secrets[format('SSH_PASSWORD_BACKUP_{0}', env.APP_ENV)] }}
           USE_SSH_KEY: ${{ vars[format('USE_SSH_KEY_{0}', env.APP_ENV)] }}
         run: |
           # Determine SSH connection method
           if [[ "$USE_SSH_KEY" == "true" ]]; then
-            SSH_CMD=$(echo "ssh -i backup_deploy_key.pem -o StrictHostKeyChecking=no $SSH_USER@$SSH_HOST" | envsubst)
+            SSH_CMD=$(echo "ssh -i backup_deploy_key.pem -p $SSH_PORT -o StrictHostKeyChecking=no $SSH_USER@$SSH_HOST" | envsubst)
           else
-            SSH_CMD=$(echo "sshpass -p \"$SSH_PASSWORD\" ssh -o StrictHostKeyChecking=no $SSH_USER@$SSH_HOST" | envsubst)
+            SSH_CMD=$(echo "sshpass -p \"$SSH_PASSWORD\" ssh -p $SSH_PORT -o StrictHostKeyChecking=no $SSH_USER@$SSH_HOST" | envsubst)
           fi
 
           eval "$SSH_CMD" << 'EOF'
