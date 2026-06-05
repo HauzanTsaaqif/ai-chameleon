@@ -12,6 +12,9 @@ export default function Header() {
     { name: 'Nutrition AI', href: '/' },
     { name: 'CV Assistant', href: '/pages/cv-assistant' },
     { name: 'Size Estimator', href: '/pages/size-estimator' },
+    { name: 'Generate Image', href: '/pages/generate-image' },
+    { name: 'Read Flowchart', href: '/pages/read-images' },
+    { name: 'Doc Generator', href: '/pages/doc-generator' },
   ];
 
   return (
@@ -21,15 +24,15 @@ export default function Header() {
           
           {/* Logo & Brand */}
           <Link href="/" className="flex items-center gap-2 group">
-            <div className="relative w-[70px] h-[70px] transition-transform group-hover:scale-110">
+            <div className="relative w-17.5 h-17.5 transition-transform group-hover:scale-110">
               <Image 
                 src="/icon_transparant.png" // Pastikan file ada di public/logo.png
                 alt="Logo"
                 fill
-                className="object-contain w-[400px] h-[400px]"
+                className="object-contain w-100 h-100"
               />
             </div>
-            <span className="text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-indigo-600 to-purple-600">
+            <span className="text-xl font-bold bg-clip-text text-transparent bg-linear-to-r from-indigo-600 to-purple-600">
               AI Chameleon
             </span>
           </Link>
