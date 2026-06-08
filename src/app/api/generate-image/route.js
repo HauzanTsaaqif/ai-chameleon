@@ -1,9 +1,7 @@
 import OpenAI from 'openai';
 import { NextResponse } from 'next/server';
 
-const openai = new OpenAI({
-  apiKey: process.env.OPENAI_API_KEY,
-});
+
 
 const unsupportedTerms = [
   /\bvideo\b/i,
@@ -53,6 +51,10 @@ export async function POST(request) {
     if (!process.env.OPENAI_API_KEY) {
       return NextResponse.json({ error: 'OPENAI_API_KEY belum diset.' }, { status: 500 });
     }
+
+    const openai = new OpenAI({
+      apiKey: process.env.OPENAI_API_KEY,
+    });
 
     const { prompt } = await request.json();
     const cleanPrompt = typeof prompt === 'string' ? normalizePrompt(prompt) : '';
