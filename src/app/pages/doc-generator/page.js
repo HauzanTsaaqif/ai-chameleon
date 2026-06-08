@@ -2,9 +2,9 @@
 'use client';
 
 import { useRouter, useSearchParams } from 'next/navigation';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, Suspense } from 'react';
 
-export default function DocGenerator() {
+function DocGeneratorContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const [mainProcess, setMainProcess] = useState([]);
@@ -191,5 +191,13 @@ export default function DocGenerator() {
         </div>
       </div>
     </div>
+  );
+}
+
+export default function DocGenerator() {
+  return (
+    <Suspense fallback={<div className="flex min-h-screen items-center justify-center text-white">Loading...</div>}>
+      <DocGeneratorContent />
+    </Suspense>
   );
 }
