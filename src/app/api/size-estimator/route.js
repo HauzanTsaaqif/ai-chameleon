@@ -44,7 +44,7 @@ Struktur wajib:
         },
         {
           role: "assistant",
-          content: "{" // Memaksa AI langsung merespons dengan JSON
+          content: "{"
         }
       ],
     });

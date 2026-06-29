@@ -12,8 +12,7 @@ export async function POST(request) {
 
     const response = await anthropic.messages.create({
       model: "claude-haiku-4-5-20251001",
-      max_tokens: 300, // Dikurangi karena output JSON sangat pendek
-      // System prompt adalah kunci utama untuk mendapatkan output terstruktur
+      max_tokens: 300,
       system: `Anda adalah API penganalisis nutrisi. Anda hanya boleh merespons dengan satu objek JSON yang valid. Jangan gunakan blok kode markdown (seperti \`\`\`json). Jangan berikan teks penjelasan apa pun. 
 Struktur JSON wajib seperti ini:
 {
@@ -40,8 +39,6 @@ Struktur JSON wajib seperti ini:
             }
           ],
         },
-        // Trik efisiensi token Anthropic: Memulai respons asisten dengan kurung kurawal
-        // Ini memaksa model untuk langsung menulis JSON tanpa kata pengantar.
         {
           role: "assistant",
           content: "{"
@@ -49,13 +46,10 @@ Struktur JSON wajib seperti ini:
       ],
     });
 
-    // Menyatukan kembali kurung kurawal pembuka dengan respons dari Claude
     const rawAiText = "{" + response.content[0].text;
     
-    // Mem-parsing string JSON menjadi objek JavaScript
     const parsedData = JSON.parse(rawAiText);
 
-    // Mengirim objek JSON rapi ke frontend
     return NextResponse.json({ result: parsedData });
 
   } catch (error) {
