@@ -203,5 +203,5 @@ jobs:
             fi
 
             # Quick check application logs
-            pm2 logs "$APP_NAME" --nostream
+            pm2 logs "$APP_NAME" --nostream --lines 100 --timestamp
           EOF
